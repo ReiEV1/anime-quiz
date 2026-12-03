@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Anime Character Are You?</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--ink:#f5f5f5;--mute:#8a8a8a;--card:#0d0d0d;--line:rgba(255,255,255,.2);--a:#fff;--g:linear-gradient(120deg,#fff,#8a8a8a);--bf:#050505;--o1:#222;--o2:#333;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;line-height:1.55;position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.55;z-index:-1}
+body::before{background:var(--o1);top:-18vmax;left:-14vmax}
+body::after{background:var(--o2);bottom:-20vmax;right:-14vmax}
+main{max-width:620px;margin:0 auto;padding:28px 18px 56px}
+.card{background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:36px 8px 36px 8px;padding:30px;margin-top:16px}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:0}
+h1 em,.grad{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(20px,5vw,26px);line-height:1.3;font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:14px 0 0}.mute{color:var(--mute)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:14px 28px;margin:22px 10px 0 0;background:var(--g);color:var(--bf);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px var(--a)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,.back:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.track{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--g);border-radius:9px;transition:width .35s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-top:10px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--a);background:var(--line);transform:translateX(4px)}
+.back{background:none;border:0;font:inherit;font-size:13px;color:var(--mute);cursor:pointer;margin-top:18px;padding:4px 0}
+.step{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.name{font-size:clamp(46px,13vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 0}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px;border:1px solid var(--line);margin:14px 8px 0 0}
+.pill{display:inline-block;font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px;background:var(--g);color:var(--bf)}
+.row{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px}
+.row b{flex:none;width:34%;font-weight:600}.row .track{flex:1}.row span{width:38px;text-align:right;color:var(--mute)}
+body::before{filter:none;width:360px;height:360px;background:none;border:1px solid var(--line);opacity:1;top:-120px;left:-120px}
+body::after{filter:none;width:300px;height:300px;background:none;border:1px solid var(--line);border-radius:44px;transform:rotate(24deg);opacity:1;bottom:-110px;right:-80px}
+.btn{background:#000;color:var(--ink);border:1px solid var(--ink);border-radius:18px 18px 18px 4px;box-shadow:5px 5px 0 var(--line)}
+.btn:hover{background:var(--ink);color:var(--bg);box-shadow:5px 5px 0 var(--mute)}
+.opt{display:flex;align-items:center;gap:14px;background:#000;border:1px solid var(--line);border-radius:22px 22px 22px 6px;padding:11px 18px 11px 11px}
+.opt i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.opt:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt:hover i{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.track,.track i{border-radius:3px}
+.chip{border-radius:10px 10px 10px 2px}
+.pill{border-radius:10px 10px 10px 2px}
+.ghost{font-size:96px;font-weight:800;line-height:.8;letter-spacing:-.05em;color:var(--ink);margin-bottom:16px;user-select:none}
+#q{font-size:clamp(22px,5.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.opt{display:block;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(var(--ink),var(--ink)) no-repeat left/0% 100% #000;transition:background-size .28s ease,color .2s,border-color .2s;transform:none}
+.opt:hover,.opt:focus-visible{background:linear-gradient(var(--ink),var(--ink)) no-repeat left/100% 100% #000;color:var(--bg);border-color:var(--ink);transform:none}
+.themes button{font:inherit;font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.themes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sticker{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border:1px dashed var(--mute);border-radius:16px;font-size:15px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.sticker b{font-size:30px;line-height:1}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.pack{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pack span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.roast{margin-top:18px;padding:14px 16px;border-left:3px solid var(--ink);background:var(--line);border-radius:0 12px 12px 0;font-size:14px}
+.seg{display:flex;gap:10px;margin-top:18px}
+.seg button{flex:1;font:inherit;font-weight:700;padding:16px 8px;border-radius:14px;border:1px solid var(--line);background:#000;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fld{display:flex;gap:12px;margin-top:16px}
+.fld label{flex:1;font-size:13px;color:var(--mute)}
+.fld input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--ink)}
+.fld input:focus{outline:2px solid var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:5px 5px 0 var(--line)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro" class="card step">
+<h1>Which anime character are <em>you</em>?</h1>
+<p class="mute">50 scenario questions with a growing sticker trail. We score your personality across 8 traits, then match you against <span id="n"></span> characters from popular hits and deep cuts, including the full Tokyo Ghoul cast. You get one result.</p>
+<button class="btn" id="start">Start</button>
+</section>
+
+<section id="profile" class="card step" hidden>
+<h2>Quick setup before we start</h2>
+<p class="mute">Are you a boy or a girl? Boys get matched with male characters and girls with female ones. Pick the last option to see everyone.</p>
+<div class="seg" id="seg"><button data-g="boy" aria-pressed="false">Boy</button><button data-g="girl" aria-pressed="false">Girl</button><button data-g="any" aria-pressed="false">Anyone</button></div>
+<div class="fld"><label>Height (cm, optional)<input id="ht" type="number" inputmode="numeric" min="50" max="250" placeholder="170"></label><label>Weight (kg, optional)<input id="wt" type="number" inputmode="numeric" min="20" max="300" placeholder="65"></label></div>
+<button class="btn" id="cont" disabled>Continue</button>
+</section>
+
+<section id="quiz" hidden>
+<div class="meta"><span id="count"></span><span id="pct"></span></div>
+<div class="track"><i id="fill"></i></div>
+
+<div class="card step" id="qcard">
+<div class="ghost" id="ghost"></div>
+<h2 id="q"></h2>
+<div id="opts"></div>
+<button class="back" id="back">← Previous</button>
+</div>
+</section>
+
+<section id="result" hidden>
+<div class="card step">
+<span class="pill" id="match"></span>
+<p class="mute" style="margin-top:18px">Your anime character is</p>
+<div class="name grad" id="rname"></div>
+<div class="mute" id="rseries" style="margin-top:6px"></div>
+<div class="mute" id="me" style="margin-top:4px;font-size:13px"></div>
+<div id="rtags"></div>
+<p id="rdesc"></p>
+<div class="roast" id="roast"></div>
+
+
+</div>
+<div class="card"><h2>Your personality breakdown</h2><div id="bars"></div></div>
+<button class="btn" id="again">Retake</button><button class="btn alt" id="share">Copy my result</button>
+</section>
+</main>
+
+<script>
+const R=`Luffy|One Piece|XBLH
+Zoro|One Piece|LCBP
+Sanji|One Piece|HLXB
+Nami|One Piece|MXLP
+Usopp|One Piece|XLHM
+Nico Robin|One Piece|MCHD
+Trafalgar Law|One Piece|MDCP
+Naruto Uzumaki|Naruto|BHLX
+Sasuke Uchiha|Naruto|DPCB
+Kakashi Hatake|Naruto|CMLH
+Itachi Uchiha|Naruto|DLMC
+Shikamaru Nara|Naruto|MCLH
+Rock Lee|Naruto|BLHP
+Hinata Hyuga|Naruto|HLCB
+Gaara|Naruto|CDLH
+Jiraiya|Naruto|XLHM
+Goku|Dragon Ball|PBHX
+Vegeta|Dragon Ball|PBDC
+Piccolo|Dragon Ball|CLMD
+Bulma|Dragon Ball|MXBL
+Gohan|Dragon Ball|HLPM
+Levi Ackerman|Attack on Titan|CPLD
+Eren Yeager|Attack on Titan|BDPL
+Mikasa Ackerman|Attack on Titan|LCPH
+Armin Arlert|Attack on Titan|MHLC
+Erwin Smith|Attack on Titan|MPLC
+Hange Zoe|Attack on Titan|MXHB
+Light Yagami|Death Note|MPDC
+L|Death Note|MCXD
+Misa Amane|Death Note|LXHB
+Ryuk|Death Note|XDCM
+Edward Elric|Fullmetal Alchemist|MBLH
+Alphonse Elric|Fullmetal Alchemist|HLCM
+Roy Mustang|Fullmetal Alchemist|PMLC
+Riza Hawkeye|Fullmetal Alchemist|LCMH
+Scar|Fullmetal Alchemist|DCLP
+Tanjiro Kamado|Demon Slayer|HLBC
+Nezuko Kamado|Demon Slayer|LHBC
+Zenitsu Agatsuma|Demon Slayer|XHLB
+Inosuke Hashibira|Demon Slayer|BXPD
+Kyojuro Rengoku|Demon Slayer|HBLP
+Giyu Tomioka|Demon Slayer|CLHD
+Shinobu Kocho|Demon Slayer|MCDL
+Muzan Kibutsuji|Demon Slayer|PDMC
+Satoru Gojo|Jujutsu Kaisen|PXCM
+Yuji Itadori|Jujutsu Kaisen|HBLX
+Megumi Fushiguro|Jujutsu Kaisen|CLMH
+Nobara Kugisaki|Jujutsu Kaisen|BXPL
+Sukuna|Jujutsu Kaisen|PDCX
+Kento Nanami|Jujutsu Kaisen|CMLH
+Toji Fushiguro|Jujutsu Kaisen|CPDB
+Izuku Midoriya|My Hero Academia|HLBM
+Katsuki Bakugo|My Hero Academia|BPDX
+Shoto Todoroki|My Hero Academia|CHPL
+All Might|My Hero Academia|HPLB
+Ochaco Uraraka|My Hero Academia|HLXB
+Tomura Shigaraki|My Hero Academia|DPCM
+Hawks|My Hero Academia|XMCL
+Eijiro Kirishima|My Hero Academia|LBHX
+Spike Spiegel|Cowboy Bebop|CXDL
+Faye Valentine|Cowboy Bebop|XDMB
+Jet Black|Cowboy Bebop|LCHM
+Vash the Stampede|Trigun|HXLC
+Saitama|One Punch Man|CPXH
+Genos|One Punch Man|LPBM
+Shigeo Kageyama|Mob Psycho 100|HCLP
+Arataka Reigen|Mob Psycho 100|XMHL
+Killua Zoldyck|Hunter x Hunter|BMLC
+Gon Freecss|Hunter x Hunter|BHLX
+Kurapika|Hunter x Hunter|MDLC
+Hisoka|Hunter x Hunter|XDPC
+Leorio Paradinight|Hunter x Hunter|HXLB
+Meruem|Hunter x Hunter|PMDC
+Ichigo Kurosaki|Bleach|BLPH
+Rukia Kuchiki|Bleach|LCHB
+Byakuya Kuchiki|Bleach|CPLD
+Sosuke Aizen|Bleach|MPDC
+Kenpachi Zaraki|Bleach|BPXD
+Kisuke Urahara|Bleach|MXCL
+Natsu Dragneel|Fairy Tail|BXLP
+Lucy Heartfilia|Fairy Tail|HLXM
+Erza Scarlet|Fairy Tail|LCPB
+Gray Fullbuster|Fairy Tail|CBLX
+Asta|Black Clover|BHPL
+Yuno|Black Clover|CPLM
+Noelle Silva|Black Clover|HLBC
+Yami Sukehiro|Black Clover|BCLX
+Subaru Natsuki|Re:Zero|HLXB
+Rem|Re:Zero|LHBC
+Emilia|Re:Zero|HLCM
+Kazuma Sato|Konosuba|XMDL
+Megumin|Konosuba|XBPD
+Aqua|Konosuba|XHBL
+Kirito|Sword Art Online|LBCP
+Asuna Yuuki|Sword Art Online|LHBC
+Shinji Ikari|Evangelion|HCLD
+Asuka Langley|Evangelion|BPDX
+Rei Ayanami|Evangelion|CLHD
+Misato Katsuragi|Evangelion|XLHB
+Gendo Ikari|Evangelion|PMDC
+Lelouch Lamperouge|Code Geass|MPDL
+Suzaku Kururugi|Code Geass|LBHC
+C.C.|Code Geass|CXMD
+Rintaro Okabe|Steins;Gate|MXLH
+Kurisu Makise|Steins;Gate|MCXL
+Senku Ishigami|Dr. Stone|MXPH
+Rimuru Tempest|That Time I Got Reincarnated as a Slime|HPMX
+Anya Forger|Spy x Family|XHMB
+Loid Forger|Spy x Family|MCLH
+Yor Forger|Spy x Family|LDCH
+Denji|Chainsaw Man|XBLD
+Power|Chainsaw Man|XBPD
+Makima|Chainsaw Man|PMDC
+Aki Hayakawa|Chainsaw Man|LCMH
+Violet Evergarden|Violet Evergarden|LCHM
+Ken Kaneki|Tokyo Ghoul|HDLC
+Touka Kirishima|Tokyo Ghoul|LBCD
+Thorfinn|Vinland Saga|DBCL
+Guts|Berserk|BDLP
+Griffith|Berserk|PMDC
+Mugen|Samurai Champloo|BXDC
+Jotaro Kujo|JoJo’s Bizarre Adventure|CPLB
+Joseph Joestar|JoJo’s Bizarre Adventure|XMBL
+Giorno Giovanna|JoJo’s Bizarre Adventure|PMLH
+Dio Brando|JoJo’s Bizarre Adventure|PDMC
+Frieren|Frieren: Beyond Journey’s End|CMXH
+Fern|Frieren: Beyond Journey’s End|LCMH
+Himmel|Frieren: Beyond Journey’s End|HXLB
+Marin Kitagawa|My Dress-Up Darling|XHBL
+Kaguya Shinomiya|Kaguya-sama: Love Is War|MPCL
+Chika Fujiwara|Kaguya-sama: Love Is War|XHBL
+Shoyo Hinata|Haikyu!!|BHLX
+Tobio Kageyama|Haikyu!!|PCBM
+Kei Tsukishima|Haikyu!!|MCDX
+Ryunosuke Tanaka|Haikyu!!|BXLP
+Taiga Aisaka|Toradora!|BLHX
+Lain Iwakura|Serial Experiments Lain|CMDX
+Ash Ketchum|Pokémon|BHLX
+Misty|Pokémon|BLXP
+Usagi Tsukino|Sailor Moon|HXLB
+Sakura Kinomoto|Cardcaptor Sakura|HLBX
+Yusuke Urameshi|Yu Yu Hakusho|BLXC
+Hiei|Yu Yu Hakusho|CDPL
+Kenshin Himura|Rurouni Kenshin|HCLD
+Inuyasha|Inuyasha|BLPX
+Kagome Higurashi|Inuyasha|HLBM
+Sesshomaru|Inuyasha|CPDL
+Seiya|Saint Seiya|BLHP
+Mitsuha Miyamizu|Your Name|HXBL
+Chihiro|Spirited Away|HLBC
+Howl|Howl’s Moving Castle|XPCH
+Haruhi Suzumiya|The Melancholy of Haruhi Suzumiya|XBPM
+Kyon|The Melancholy of Haruhi Suzumiya|CXMH
+Shinichi Kudo|Detective Conan|MBLC
+Alucard|Hellsing|PDXC
+Yoruichi Shihoin|Bleach|XCBL
+Hideyoshi Nagachika (Hide)|Tokyo Ghoul|XLHM
+Renji Yomo|Tokyo Ghoul|LCDH
+Eto Yoshimura|Tokyo Ghoul|XDMP
+Kishou Arima|Tokyo Ghoul|CPDL
+Kotaro Amon|Tokyo Ghoul|LBHP
+Akira Mado|Tokyo Ghoul|CLMP
+Juzo Suzuya|Tokyo Ghoul|XDBL
+Shuu Tsukiyama|Tokyo Ghoul|XPDM
+Ayato Kirishima|Tokyo Ghoul|BDPC
+Hinami Fueguchi|Tokyo Ghoul|HLMC
+Rize Kamishiro|Tokyo Ghoul|XDPB
+Uta|Tokyo Ghoul|XCDH
+Kazuichi Banjou|Tokyo Ghoul|BLHX
+Nishiki Nishio|Tokyo Ghoul|BPLC
+Kimi Nishino|Tokyo Ghoul|LHBC
+Kuzen Yoshimura|Tokyo Ghoul|HMLC
+Haise Sasaki|Tokyo Ghoul|HCLM
+Tooru Mutsuki|Tokyo Ghoul|HDLB
+Seidou Takizawa|Tokyo Ghoul|DBPX
+Kuki Urie|Tokyo Ghoul|PCLB
+Soichi Shinohara|Tokyo Ghoul|LHMC
+Yakumo Oomori (Yamori)|Tokyo Ghoul|DXPB
+Naki|Tokyo Ghoul|BXDL
+Ryouko Fueguchi|Tokyo Ghoul|HLCM
+Kanae von Rosewald|Tokyo Ghoul|LDXH
+Tatara|Tokyo Ghoul|XMLD
+Itori|Tokyo Ghoul|XDMC`.split("\n").map(l=>{const[a,b,c]=l.split("|");return{n:a,s:b,c}});
+const Q=[
+["It’s 7 a.m. on a free day and your phone is silent. What’s the first thing you do?",["Throw on shoes and head out with no destination","BX"],["Make a list and block the day into goals","MP"],["Text a friend to check how they’re doing","HL"],["Stay in the quiet. Nobody gets to rush me","CD"]],
+["You walk into a new school or workplace full of strangers. You…",["Introduce myself loudly and make a joke","XB"],["Read the room and map out who matters","MC"],["Find the person sitting alone and talk to them","HL"],["Hang back until I decide who’s worth my time","CD"]],
+["A teammate keeps messing up and the group is losing patience. You…",["Take their place and carry the load","LB"],["Reassign roles so their mistakes stop costing us","MP"],["Pull them aside and ask what’s really wrong","HL"],["Let them fail once. They’ll learn faster","CD"]],
+["You find a hidden door in an abandoned building. You…",["Open it immediately","BX"],["Check for traps and clues about who built it","MC"],["Call someone before going in","LH"],["Go in alone. I don’t need backup","PC"]],
+["Someone you respect says you’ll never be good enough at the thing you love. You…",["Prove them wrong in public, loudly","BP"],["Study how the best did it and out-plan them","MP"],["Keep practicing quietly. Their words don’t matter","CL"],["Take it as fuel and get a little ruthless","DP"]],
+["Your best friend is about to make a huge mistake. You…",["Physically get in the way","LB"],["Give them every fact until they can’t ignore it","MH"],["Support them, then be there for the fallout","HL"],["Joke about it until they reconsider","XH"]],
+["Your relationship with rules is…",["They’re suggestions","XB"],["They’re a system I can exploit","MP"],["They protect people, so I follow the good ones","HL"],["I follow my own code, not theirs","CD"]],
+["You get unlimited resources for one project. You build…",["The wildest adventure anyone has seen","XB"],["An empire nobody can challenge","PM"],["A place where everyone I love is safe","LH"],["Something quiet and perfect, just for me","CD"]],
+["A stranger insults your friend to their face. You…",["Swing first and ask questions later","BL"],["Quietly ruin their reputation with something true","MD"],["Calmly ask them to repeat it, then stare","CP"],["Make a joke so sharp they forget what they said","XL"]],
+["Which moment would make you proudest?",["Being called the strongest ever","PB"],["Outsmarting everyone without a fight","MC"],["Saving someone who couldn’t save themselves","HL"],["Being feared and respected at once","DP"]],
+["How do you handle a really bad day?",["Eat, laugh, move on","XH"],["Analyze exactly what went wrong","MC"],["Call someone I trust","HL"],["Train or run until the anger burns out","BD"]],
+["A friend trusts you with a secret that could change everything. You…",["Accidentally blurt something out","XB"],["Weigh who benefits if it spreads","MD"],["Carry it silently forever","LC"],["Tell them it doesn’t change how I see them","HL"]],
+["Your ideal team has…",["Wild, loud, unpredictable friends","XB"],["A few sharp specialists","MP"],["People who’d die for each other","LH"],["Me and one person I trust completely","CL"]],
+["You’re losing a fight badly. What’s going through your head?",["This is getting fun","BX"],["There’s a trick I haven’t used yet","MP"],["I can’t fall. People are counting on me","LH"],["Pain is information. Stay calm","CD"]],
+["You’re scared. You…",["Charge straight at it","BP"],["Plan around it","MC"],["Admit it and do it anyway for others","HL"],["Hide it. Nobody gets to see","CD"]],
+["A rival is catching up to you. You…",["Challenge them to a rematch every day","BP"],["Study their moves and counter them","MC"],["Cheer them on while staying ahead","HX"],["Remove them from the board","DP"]],
+["Your friends would say your worst trait is…",["Recklessness","BX"],["Needing to control everything","MP"],["Carrying everyone else’s pain","HL"],["Never letting people in","CD"]],
+["How do you feel about being in the spotlight?",["Give it to me","XP"],["I’d rather pull strings backstage","MC"],["I just want the people I care about to notice me","HL"],["I prefer being left alone","CD"]],
+["You just won something big. How do you celebrate?",["Throw a party and invite everyone","XH"],["Quietly plan the next win","MP"],["Share it with my closest people","LH"],["One drink, alone, in silence","CD"]],
+["Someone betrays you. What happens next?",["I’m hurt, but I’d still forgive","HL"],["I never trust them again and plan around them","MD"],["I confront them furiously and move on","BP"],["I go cold and stay cold","CD"]],
+["You can save one person you love or a hundred strangers. You…",["Save the one. Always","LH"],["Look for a third option","MX"],["Pick the hundred. It hurts, but it’s right","CM"],["Try to save everyone and risk it all","BH"]],
+["Where do you do your best thinking?",["While moving, running, fighting","BX"],["Alone with notes and silence","MC"],["Talking it through with a friend","HX"],["Late at night, in the dark","DC"]],
+["People describe your voice as…",["Loud. Can’t be ignored","XB"],["Measured and calculating","MC"],["Warm. It makes people relax","HL"],["Low and a little dangerous","DP"]],
+["An old friend reappears as your enemy. You…",["Try to bring them back, whatever it takes","HL"],["Predict their next move","MP"],["Fight them honestly","BC"],["Treat them like any other threat","CD"]],
+["You get one whole day with nobody watching. You…",["Break stuff, eat everything, have fun","XB"],["Learn something new and build a plan","MP"],["Help someone anonymously","HL"],["Do absolutely nothing and enjoy it","CX"]],
+["What do you want to be remembered for?",["Being free","BX"],["Changing the world","MP"],["Being kind when it was hard","HL"],["Being impossible to forget, even if feared","DP"]],
+["A friend wants brutal honesty about their big idea. You…",["Say it’s wild and I love the energy","XH"],["List every flaw, with data","MC"],["Say what’s good first, then the rest","HL"],["Say it’s bad and offer a better one","PM"]],
+["You’re locked in a room with a puzzle and a timer. You…",["Smash things until something works","BX"],["Solve it logically, step by step","MC"],["Check on whoever’s with me first","HL"],["Stay calm. Panic is the real enemy","CD"]],
+["What do you protect no matter what?",["My freedom","BX"],["My plan","MP"],["My people","LH"],["My pride","PD"]],
+["A stranger offers unbeatable strength, but you’d lose your closest bond. You…",["Decline instantly","LH"],["Look for the hidden cost first","MC"],["Take it. Strength decides everything","PD"],["Take it, then hunt for a loophole","XM"]],
+["How do you talk to someone you admire?",["Too loudly, too fast","XB"],["Carefully, picking every word","MC"],["Honestly and warmly","HL"],["Barely at all","CD"]],
+["Your friend is crying and you can’t fix it. You…",["Make them laugh somehow","XH"],["Look for the cause and solve it","MC"],["Sit with them as long as it takes","HL"],["Stay close in silence","LC"]],
+["You were wrong and someone suffered because of it. You…",["Swear to make it right, whatever it costs","BL"],["Study it so it never repeats","MC"],["Apologize and stay by their side","HL"],["Carry it quietly as punishment","DC"]],
+["Pick a place to spend a year.",["A ship on an endless sea","BX"],["A tower overlooking the whole city","MP"],["A small village with good people","HL"],["A quiet forest, alone","CD"]],
+["You’re living a double life: normal by day, something else by night. How do you hide it from your best friend?",["Terrible lies, then a very suspicious ‘I’m fine!’","XL"],["A spreadsheet of alibis","MC"],["I never lie, I just pick which truth to tell","MD"],["I tell them everything. They deserve it","HL"]],
+["Your favorite comfort food suddenly stops tasting good. Your move?",["Eat three more just to be sure","XB"],["Run a full investigation into why","MC"],["Ask someone close for help, no drama","HL"],["Suffer quietly and call it character","DC"]],
+["A mentor you trusted turns out to have lied about something huge. You…",["Storm in and demand the full story","BP"],["Dig up proof before saying a word","MC"],["Hear them out, then decide with a heavy heart","HL"],["Cut them off and rebuild everything alone","DC"]],
+["You’re handed a mask and a new name. Who do you become?",["A legend with a ridiculous nickname","XP"],["A ghost who knows everything","MD"],["Someone brave enough to protect the weak","HL"],["Someone nobody dares cross","DP"]],
+["Two groups you care about go to war. You…",["Run between them yelling ‘stop’","BH"],["Quietly play both sides to end it","MP"],["Stand with the underdog, no matter what","LH"],["Stay out of it until it’s unavoidable","CD"]],
+["You’re starving, but the only food belongs to a friend. You…",["Beg shamelessly with puppy eyes","XH"],["Find another option within ten minutes","MC"],["Go hungry. It’s not mine","LC"],["Take it and deal with the guilt later","DP"]],
+["A stranger notices you’re in pain and asks if you’re okay. You…",["Joke about it","XC"],["Say I’m fine and watch them closely","MC"],["Actually tell them","HL"],["Say nothing and walk away","CD"]],
+["You get to restart your life with no memory of the past. You…",["Take it. New life, new chaos","XB"],["Refuse. My past is data","MC"],["Refuse. Pain made me who I am","LD"],["Take it only if my loved ones stay","LH"]],
+["In a battle of wits, your opponent is smarter than you. You…",["Flip the table and fight instead","BX"],["Learn from them mid-game","MC"],["Call a friend who thinks differently","HL"],["Bluff until they doubt themselves","MD"]],
+["Your friend group needs a leader and everyone looks at you. You…",["Volunteer with a speech and snacks","XB"],["Accept and rebuild the whole structure","MP"],["Lead from the middle and check on everyone","HL"],["Decline. I’d rather follow someone I trust","LC"]],
+["You broke a promise to protect someone. Do you tell them why?",["Immediately, loudly","BH"],["Eventually, when it’s safe","MC"],["Yes, even if it costs me","HL"],["No. Let them hate me, they’ll be safer","DL"]],
+["A rival offers friendship out of nowhere. Your reaction?",["Suspicious, but let’s fight anyway","BX"],["They want something. Find out what","MD"],["Accept. People can change","HL"],["Politely refuse and stay guarded","CD"]],
+["Which would hurt the most?",["Being bored forever","XB"],["Being proven wrong in front of everyone","PM"],["Losing someone because I wasn’t strong enough","LH"],["Having to become a monster to survive","DC"]],
+["It’s midnight and you can’t sleep. Your brain says…",["Eat something and text a meme","XH"],["Replay every conversation and edit it","MD"],["Check that everyone I love is safe","LH"],["Stare at the ceiling and accept the void","CD"]],
+["Your inner voice is a character. What’s it like?",["A hype man yelling at everything","XB"],["A calm narrator who sees every angle","MC"],["A gentle friend reminding me to rest","HL"],["A cold whisper about what I could become","DP"]],
+["Final scenario. The world is ending. You’re…",["Fighting at the front, laughing","BX"],["Running the final plan","MP"],["Holding hands with everyone I love","HL"],["Staring at the sky, calm","CD"]]
+];
+const TR={B:"You act first and figure it out in motion.",M:"You think three steps ahead and spot patterns others miss.",H:"You lead with empathy and make people feel safe.",C:"You stay calm while everyone else loses it.",X:"You bring humor, chaos and unpredictable energy.",L:"You’d go to war for the people you’ve chosen.",P:"You want to win, and you want it to matter.",D:"There’s an intensity in you that you don’t show everyone."};
+const TN={B:"Bold",M:"Strategic",H:"Warm-hearted",C:"Cool-headed",X:"Chaotic",L:"Loyal",P:"Ambitious",D:"Intense"};
+const $=id=>document.getElementById(id);
+let i=0,ans=[],lock=false;
+const ST={B:["💥",["Zero hesitation detected.","‘Think first’ was never installed."]],M:["🧠",["Big brain energy.","Plotting in 4K."]],H:["💗",["Soft hero arc unlocked.","Protect this one at all costs."]],C:["🧊",["Ice in the veins.","Didn’t even blink."]],X:["🤡",["Chaos goblin approved.","Plot armor purchased."]],L:["🛡️",["Ride-or-die certified.","Loyalty: maxed out."]],P:["👑",["Main character moment.","Eyes on the throne."]],D:["🌑",["Villain origin story loading…","Brooding in HD."]]};
+const RO={B:"Your impulse control filed a missing persons report.",M:"You’ve already planned the sequel to this conversation.",H:"You’d adopt a stray, a rival and their entire clan by Friday.",C:"People have mistaken your calm for a haunted house.",X:"Your group chat has a pinned message that says ‘it’s fine’. It’s not.",L:"You’d fight a god over a friend’s bad haircut.",P:"You rehearse your acceptance speech in the shower.",D:"You say ‘I’m fine’ in a voice that has its own soundtrack."};
+function pick(o){ans[i]=o[1];i++;i<Q.length?render():finish()}
+ 
+ 
+function theme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));try{localStorage.setItem("aq-theme",t)}catch(e){}}
+let sv=null;try{sv=localStorage.getItem("aq-theme")}catch(e){}
+theme(sv||(matchMedia("(prefers-color-scheme:dark)").matches?"black":"white"));
+document.querySelectorAll("#themes button").forEach(b=>b.onclick=()=>theme(b.dataset.t));
+$("n").textContent=R.length;
+function show(id){["intro","profile","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function render(){
+  const q=Q[i];
+  $("count").textContent="Question "+(i+1)+" of "+Q.length;
+  $("pct").textContent=Math.round(i/Q.length*100)+"%";
+  $("fill").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=q[0];$("opts").innerHTML="";$("ghost").textContent=String(i+1).padStart(2,"0");
+  q.slice(1).forEach((o,x)=>{const b=document.createElement("button");b.className="opt";b.textContent=o[0];
+    b.onclick=()=>pick(o);$("opts").appendChild(b)});
+  $("back").style.visibility=i?"visible":"hidden";
+  const c=$("qcard");c.classList.remove("step");void c.offsetWidth;c.classList.add("step");
+}
+function finish(){
+  const T={B:0,M:0,H:0,C:0,X:0,L:0,P:0,D:0};
+  ans.forEach(a=>{T[a[0]]+=2;if(a[1])T[a[1]]+=1});
+  const top=Object.keys(T).sort((a,b)=>T[b]-T[a]);
+  const W=[4,3,2,1];
+  const K=Object.keys(T),un=Math.hypot(...K.map(k=>T[k]))||1;
+  let h=0;ans.forEach((a,k)=>{h=(h*31+a.charCodeAt(0)*(k+1)+a.charCodeAt(1))%9973});
+  const pool=me.g==="girl"?R.filter(c=>FN.has(c.n)):me.g==="boy"?R.filter(c=>!FN.has(c.n)):R;
+  const res=pool.map((ch,k)=>{
+    const v={};ch.c.split("").forEach((l,j)=>v[l]=W[j]);const s=K.reduce((t,l)=>t+(v[l]||0)*T[l],0)/(Math.hypot(...Object.values(v))*un);
+    return{ch,p:Math.round(s*100),j:s+((h*(k+7))%100)/100000};
+  }).sort((a,b)=>b.j-a.j);
+  const w=res[0];
+  $("match").textContent=Math.min(99,w.p)+"% match";
+  $("rname").textContent=w.ch.n;$("rseries").textContent=w.ch.s;$("me").textContent=[({boy:"Boy",girl:"Girl",any:"Anyone"})[me.g],me.h&&me.h+" cm",me.w&&me.w+" kg"].filter(Boolean).join(" · ");
+  $("rtags").innerHTML=top.slice(0,3).map(k=>'<span class="chip">'+TN[k]+'</span>').join("");
+  $("rdesc").textContent=top.slice(0,3).map(k=>TR[k]).join(" ");
+  $("roast").textContent=RO[top[0]];
+  
+  
+  const mx=Math.max(...K.map(k=>T[k]))||1;$("bars").innerHTML=top.map(k=>'<div class="row"><b>'+TN[k]+'</b><div class="track"><i style="width:'+Math.round(T[k]/mx*100)+'%"></i></div><span>'+Math.round(T[k]/mx*100)+'</span></div>').join("")+'<p class="mute" style="font-size:13px;margin-top:18px">Other close fits: '+res.slice(1,4).map(r=>r.ch.n).join(", ")+'</p>';
+  window._res="I got "+w.ch.n+" ("+w.ch.s+") on the anime persona quiz, "+Math.min(99,w.p)+"% match.";
+  show("result");
+  setTimeout(()=>document.querySelectorAll("#bars .track i").forEach(e=>e.style.width=e.style.width),0);
+}
+const go=()=>{i=0;ans=[];show("quiz");render()};
+const me={g:"",h:"",w:""};
+const FN=new Set("Nami,Nico Robin,Hinata Hyuga,Bulma,Mikasa Ackerman,Misa Amane,Riza Hawkeye,Nezuko Kamado,Shinobu Kocho,Nobara Kugisaki,Ochaco Uraraka,Faye Valentine,Rukia Kuchiki,Yoruichi Shihoin,Lucy Heartfilia,Erza Scarlet,Noelle Silva,Rem,Emilia,Aqua,Megumin,Asuna Yuuki,Asuka Langley,Rei Ayanami,Misato Katsuragi,C.C.,Kurisu Makise,Anya Forger,Yor Forger,Makima,Power,Violet Evergarden,Touka Kirishima,Kaguya Shinomiya,Chika Fujiwara,Marin Kitagawa,Taiga Aisaka,Lain Iwakura,Misty,Usagi Tsukino,Sakura Kinomoto,Kagome Higurashi,Mitsuha Miyamizu,Chihiro,Haruhi Suzumiya,Frieren,Fern,Rize Kamishiro,Akira Mado,Hinami Fueguchi,Kimi Nishino,Ryouko Fueguchi,Eto Yoshimura,Itori".split(","));
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{me.g=b.dataset.g;document.querySelectorAll("#seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("cont").disabled=false});
+$("cont").onclick=()=>{me.h=$("ht").value.trim();me.w=$("wt").value.trim();go()};
+$("start").onclick=()=>show("profile");$("again").onclick=go;
+$("back").onclick=()=>{if(i&&!lock){i--;render()}};
+$("share").onclick=async()=>{try{await navigator.clipboard.writeText(window._res);$("share").textContent="Copied!"}catch(e){$("share").textContent="Copy failed"}setTimeout(()=>$("share").textContent="Copy my result",1800)};
+</script>
+</body>
+</html>
